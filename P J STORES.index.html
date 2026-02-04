@@ -1,0 +1,661 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P J Stores - Stationery &amp; Fancy Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; cursor: none; }
+        
+        .cursor-main {
+            width: 8px;
+            height: 8px;
+            background: #6366f1;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+        
+        .cursor-trail {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(99, 102, 241, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s ease-out, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .cursor-trail.hover {
+            width: 60px;
+            height: 60px;
+            border-color: rgba(139, 92, 246, 0.8);
+            background: rgba(139, 92, 246, 0.1);
+        }
+        
+        .cursor-particles {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9997;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFade 0.6s ease-out forwards;
+        }
+        
+        @keyframes particleFade {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.5); }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hero-animate { animation: fadeInUp 1s ease forwards; }
+        .float { animation: float 3s ease-in-out infinite; }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .magnetic-btn {
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .bg-gradient-mesh {
+            background: 
+                radial-gradient(at 40% 20%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, rgba(217, 70, 239, 0.05) 0px, transparent 50%),
+                radial-gradient(at 80% 50%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+        }
+        
+        .smooth-scroll { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-white text-gray-900 smooth-scroll overflow-x-hidden">
+    <!-- Custom Cursor -->
+    <div class="cursor-main" id="cursorMain"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+    <div class="cursor-particles" id="cursorParticles"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-100" style="animation: fadeInUp 0.6s ease forwards;">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#" class="text-2xl font-semibold tracking-tight gradient-text hoverable">PJ</a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors hoverable">Home</a>
+                    <a href="#products" class="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors hoverable">Products</a>
+                    <a href="#about" class="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors hoverable">About</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors hoverable">Contact</a>
+                </div>
+                <button class="md:hidden hoverable">
+                    <span class="iconify" data-icon="lucide:menu" data-width="24" style="stroke-width: 1.5;"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center bg-gradient-mesh pt-16">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="hero-animate">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 text-indigo-600 text-sm font-medium mb-6">
+                        <span class="iconify" data-icon="lucide:map-pin" data-width="16" style="stroke-width: 1.5;"></span>
+                        Maparanam, Kerala
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-gray-900 mb-6">
+                        Welcome to<br>
+                        <span class="gradient-text">P J Stores</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-lg leading-relaxed">
+                        Your one-stop destination for premium stationery, unique gifts, fancy items, and toys. Discover endless possibilities for creativity and joy.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#products" class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-full font-medium hover:bg-indigo-700 transition-colors pulse-glow hoverable">
+                            Explore Products
+                            <span class="iconify" data-icon="lucide:arrow-right" data-width="18" style="stroke-width: 1.5;"></span>
+                        </a>
+                        <a href="#contact" class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 border border-gray-200 rounded-full font-medium hover:border-indigo-600 hover:text-indigo-600 transition-colors hoverable">
+                            Visit Store
+                        </a>
+                    </div>
+                </div>
+                <div class="relative hero-animate" style="animation-delay: 0.3s;">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <div class="bg-gradient-to-br from-pink-100 to-purple-100 rounded-3xl p-6 float" style="animation-delay: 0s;">
+                                <span class="iconify text-pink-500" data-icon="lucide:gift" data-width="48" style="stroke-width: 1.5;"></span>
+                                <p class="mt-4 font-medium text-gray-800">Gifts</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-blue-100 to-cyan-100 rounded-3xl p-6 float" style="animation-delay: 0.5s;">
+                                <span class="iconify text-blue-500" data-icon="lucide:pencil" data-width="48" style="stroke-width: 1.5;"></span>
+                                <p class="mt-4 font-medium text-gray-800">Stationery</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 mt-8">
+                            <div class="bg-gradient-to-br from-amber-100 to-orange-100 rounded-3xl p-6 float" style="animation-delay: 0.25s;">
+                                <span class="iconify text-amber-500" data-icon="lucide:sparkles" data-width="48" style="stroke-width: 1.5;"></span>
+                                <p class="mt-4 font-medium text-gray-800">Fancy Items</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-green-100 to-emerald-100 rounded-3xl p-6 float" style="animation-delay: 0.75s;">
+                                <span class="iconify text-green-500" data-icon="lucide:gamepad-2" data-width="48" style="stroke-width: 1.5;"></span>
+                                <p class="mt-4 font-medium text-gray-800">Toys</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4">Our Products</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explore our wide range of quality products for every occasion</p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product Card 1 -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 animate-on-scroll hoverable">
+                    <div class="w-full h-48 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-xl flex items-center justify-center mb-4">
+                        <span class="iconify text-indigo-500" data-icon="lucide:book-open" data-width="64" style="stroke-width: 1.5;"></span>
+                    </div>
+                    <h3 class="font-medium text-lg mb-2">Notebooks &amp; Diaries</h3>
+                    <p class="text-sm text-gray-500 mb-4">Premium quality notebooks for students and professionals</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-indigo-600 font-medium">From ₹50</span>
+                        <span class="iconify text-gray-400 hover:text-indigo-600 transition-colors" data-icon="lucide:arrow-right" data-width="20" style="stroke-width: 1.5;"></span>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 animate-on-scroll hoverable" style="transition-delay: 0.1s;">
+                    <div class="w-full h-48 bg-gradient-to-br from-pink-100 to-rose-100 rounded-xl flex items-center justify-center mb-4">
+                        <span class="iconify text-pink-500" data-icon="lucide:gift" data-width="64" style="stroke-width: 1.5;"></span>
+                    </div>
+                    <h3 class="font-medium text-lg mb-2">Gift Items</h3>
+                    <p class="text-sm text-gray-500 mb-4">Beautiful gifts for birthdays, anniversaries &amp; celebrations</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-indigo-600 font-medium">From ₹100</span>
+                        <span class="iconify text-gray-400 hover:text-indigo-600 transition-colors" data-icon="lucide:arrow-right" data-width="20" style="stroke-width: 1.5;"></span>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 animate-on-scroll hoverable" style="transition-delay: 0.2s;">
+                    <div class="w-full h-48 bg-gradient-to-br from-amber-100 to-yellow-100 rounded-xl flex items-center justify-center mb-4">
+                        <span class="iconify text-amber-500" data-icon="lucide:palette" data-width="64" style="stroke-width: 1.5;"></span>
+                    </div>
+                    <h3 class="font-medium text-lg mb-2">Art Supplies</h3>
+                    <p class="text-sm text-gray-500 mb-4">Colors, brushes, canvases and everything for artists</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-indigo-600 font-medium">From ₹30</span>
+                        <span class="iconify text-gray-400 hover:text-indigo-600 transition-colors" data-icon="lucide:arrow-right" data-width="20" style="stroke-width: 1.5;"></span>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 animate-on-scroll hoverable" style="transition-delay: 0.3s;">
+                    <div class="w-full h-48 bg-gradient-to-br from-green-100 to-emerald-100 rounded-xl flex items-center justify-center mb-4">
+                        <span class="iconify text-green-500" data-icon="lucide:gamepad-2" data-width="64" style="stroke-width: 1.5;"></span>
+                    </div>
+                    <h3 class="font-medium text-lg mb-2">Toys &amp; Games</h3>
+                    <p class="text-sm text-gray-500 mb-4">Fun toys and educational games for kids of all ages</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-indigo-600 font-medium">From ₹75</span>
+                        <span class="iconify text-gray-400 hover:text-indigo-600 transition-colors" data-icon="lucide:arrow-right" data-width="20" style="stroke-width: 1.5;"></span>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 animate-on-scroll hoverable">
+                    <div class="w-full h-48 bg-gradient-to-br from-cyan-100 to-blue-100 rounded-xl flex items-center justify-center mb-4">
+                        <span class="iconify text-cyan-500" data-icon="lucide:pen-tool" data-width="64" style="stroke-width: 1.5;"></span>
+                    </div>
+                    <h3 class="font-medium text-lg mb-2">Pens &amp; Pencils</h3>
+                    <p class="text-sm text-gray-500 mb-4">Wide variety of writing instruments for every need</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-indigo-600 font-medium">From ₹10</span>
+                        <span class="iconify text-gray-400 hover:text-indigo-600 transition-colors" data-icon="lucide:arrow-right" data-width="20" style="stroke-width: 1.5;"></span>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 animate-on-scroll hoverable" style="transition-delay: 0.1s;">
+                    <div class="w-full h-48 bg-gradient-to-br from-violet-100 to-purple-100 rounded-xl flex items-center justify-center mb-4">
+                        <span class="iconify text-violet-500" data-icon="lucide:crown" data-width="64" style="stroke-width: 1.5;"></span>
+                    </div>
+                    <h3 class="font-medium text-lg mb-2">Fancy Accessories</h3>
+                    <p class="text-sm text-gray-500 mb-4">Trendy accessories and decorative items</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-indigo-600 font-medium">From ₹40</span>
+                        <span class="iconify text-gray-400 hover:text-indigo-600 transition-colors" data-icon="lucide:arrow-right" data-width="20" style="stroke-width: 1.5;"></span>
+                    </div>
+                </div>
+
+                <!-- Product Card 7 -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 animate-on-scroll hoverable" style="transition-delay: 0.2s;">
+                    <div class="w-full h-48 bg-gradient-to-br from-rose-100 to-pink-100 rounded-xl flex items-center justify-center mb-4">
+                        <span class="iconify text-rose-500" data-icon="lucide:backpack" data-width="64" style="stroke-width: 1.5;"></span>
+                    </div>
+                    <h3 class="font-medium text-lg mb-2">School Bags</h3>
+                    <p class="text-sm text-gray-500 mb-4">Durable and stylish bags for students</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-indigo-600 font-medium">From ₹300</span>
+                        <span class="iconify text-gray-400 hover:text-indigo-600 transition-colors" data-icon="lucide:arrow-right" data-width="20" style="stroke-width: 1.5;"></span>
+                    </div>
+                </div>
+
+                <!-- Product Card 8 -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 animate-on-scroll hoverable" style="transition-delay: 0.3s;">
+                    <div class="w-full h-48 bg-gradient-to-br from-teal-100 to-cyan-100 rounded-xl flex items-center justify-center mb-4">
+                        <span class="iconify text-teal-500" data-icon="lucide:party-popper" data-width="64" style="stroke-width: 1.5;"></span>
+                    </div>
+                    <h3 class="font-medium text-lg mb-2">Party Supplies</h3>
+                    <p class="text-sm text-gray-500 mb-4">Balloons, decorations &amp; party essentials</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-indigo-600 font-medium">From ₹20</span>
+                        <span class="iconify text-gray-400 hover:text-indigo-600 transition-colors" data-icon="lucide:arrow-right" data-width="20" style="stroke-width: 1.5;"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-on-scroll">
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-6">About <span class="gradient-text">P J Stores</span></h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Located in the heart of Maparanam, Kerala, P J Stores has been serving the community with quality stationery and fancy items for years. We take pride in offering a wide selection of products that cater to students, artists, and gift shoppers alike.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Our mission is to provide high-quality products at affordable prices while ensuring excellent customer service. Whether you need school supplies, unique gifts, or creative materials, we have something special for everyone.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-semibold gradient-text">500+</div>
+                            <div class="text-sm text-gray-500 mt-1">Products</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-semibold gradient-text">1000+</div>
+                            <div class="text-sm text-gray-500 mt-1">Happy Customers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-semibold gradient-text">10+</div>
+                            <div class="text-sm text-gray-500 mt-1">Years</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-on-scroll">
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl p-8 text-white">
+                            <h3 class="text-2xl font-medium mb-6">Why Choose Us?</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <span class="iconify mt-1 flex-shrink-0" data-icon="lucide:check-circle" data-width="20" style="stroke-width: 1.5;"></span>
+                                    <span>Wide variety of quality products</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="iconify mt-1 flex-shrink-0" data-icon="lucide:check-circle" data-width="20" style="stroke-width: 1.5;"></span>
+                                    <span>Competitive and affordable pricing</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="iconify mt-1 flex-shrink-0" data-icon="lucide:check-circle" data-width="20" style="stroke-width: 1.5;"></span>
+                                    <span>Friendly and helpful staff</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="iconify mt-1 flex-shrink-0" data-icon="lucide:check-circle" data-width="20" style="stroke-width: 1.5;"></span>
+                                    <span>Convenient location in Maparanam</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="iconify mt-1 flex-shrink-0" data-icon="lucide:check-circle" data-width="20" style="stroke-width: 1.5;"></span>
+                                    <span>Regular new arrivals and updates</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-gradient-to-br from-pink-400 to-rose-500 rounded-2xl float" style="z-index: -1;"></div>
+                        <div class="absolute -top-4 -left-4 w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl float" style="z-index: -1; animation-delay: 0.5s;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4">Visit Our Store</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">We'd love to see you! Drop by our store or get in touch</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-100 text-center animate-on-scroll hoverable">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="iconify text-indigo-600" data-icon="lucide:map-pin" data-width="28" style="stroke-width: 1.5;"></span>
+                    </div>
+                    <h3 class="font-medium text-lg mb-2">Location</h3>
+                    <p class="text-gray-500">Maparanam<br>Kerala, India</p>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-100 text-center animate-on-scroll hoverable" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="iconify text-green-600" data-icon="lucide:clock" data-width="28" style="stroke-width: 1.5;"></span>
+                    </div>
+                    <h3 class="font-medium text-lg mb-2">Store Hours</h3>
+                    <p class="text-gray-500">Mon - Sat: 9AM - 8PM<br>Sunday: 10AM - 6PM</p>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-100 text-center animate-on-scroll hoverable" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="iconify text-pink-600" data-icon="lucide:phone" data-width="28" style="stroke-width: 1.5;"></span>
+                    </div>
+                    <h3 class="font-medium text-lg mb-2">Contact</h3>
+                    <p class="text-gray-500">Call us for inquiries<br>and bulk orders</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-white rounded-3xl p-8 lg:p-12 border border-gray-100 animate-on-scroll">
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-medium mb-6">Send us a Message</h3>
+                        <form class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all hoverable" placeholder="Enter your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all hoverable" placeholder="Enter your email">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all resize-none hoverable" placeholder="Your message..."></textarea>
+                            </div>
+                            <button type="submit" class="magnetic-btn w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 transition-colors hoverable">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                    <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 flex flex-col justify-center">
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                                    <span class="iconify text-indigo-600" data-icon="lucide:heart" data-width="24" style="stroke-width: 1.5;"></span>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Quality Products</h4>
+                                    <p class="text-sm text-gray-500">Handpicked items for you</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                                    <span class="iconify text-indigo-600" data-icon="lucide:truck" data-width="24" style="stroke-width: 1.5;"></span>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Local Delivery</h4>
+                                    <p class="text-sm text-gray-500">Available for bulk orders</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                                    <span class="iconify text-indigo-600" data-icon="lucide:smile" data-width="24" style="stroke-width: 1.5;"></span>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Happy Customers</h4>
+                                    <p class="text-sm text-gray-500">Satisfaction guaranteed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <a href="#" class="text-3xl font-semibold tracking-tight">PJ</a>
+                    <p class="mt-4 text-gray-400 text-sm">Your trusted stationery and fancy store in Maparanam, Kerala.</p>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition-colors hoverable">Home</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors hoverable">Products</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors hoverable">About</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors hoverable">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4">Categories</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors hoverable">Stationery</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hoverable">Gifts</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hoverable">Toys</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hoverable">Fancy Items</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors hoverable">
+                            <span class="iconify" data-icon="lucide:facebook" data-width="18" style="stroke-width: 1.5;"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors hoverable">
+                            <span class="iconify" data-icon="lucide:instagram" data-width="18" style="stroke-width: 1.5;"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors hoverable">
+                            <span class="iconify" data-icon="lucide:twitter" data-width="18" style="stroke-width: 1.5;"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-400">
+                <p>© 2024 P J Stores. All rights reserved. Made with <span class="iconify inline text-red-500" data-icon="lucide:heart" data-width="14" style="stroke-width: 1.5;"></span> in Maparanam, Kerala</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor with particle trail effect
+        const cursorMain = document.getElementById('cursorMain');
+        const cursorTrail = document.getElementById('cursorTrail');
+        const cursorParticles = document.getElementById('cursorParticles');
+        
+        let mouseX = 0, mouseY = 0;
+        let trailX = 0, trailY = 0;
+        let lastParticleTime = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Main cursor follows immediately
+            cursorMain.style.left = mouseX - 4 + 'px';
+            cursorMain.style.top = mouseY - 4 + 'px';
+            
+            // Create particles on movement
+            const now = Date.now();
+            if (now - lastParticleTime > 30) {
+                createParticle(mouseX, mouseY);
+                lastParticleTime = now;
+            }
+        });
+        
+        // Trail cursor with smooth follow
+        function animateTrail() {
+            trailX += (mouseX - trailX) * 0.15;
+            trailY += (mouseY - trailY) * 0.15;
+            cursorTrail.style.left = trailX - 20 + 'px';
+            cursorTrail.style.top = trailY - 20 + 'px';
+            requestAnimationFrame(animateTrail);
+        }
+        animateTrail();
+        
+        // Create particle effect
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = x - 2 + 'px';
+            particle.style.top = y - 2 + 'px';
+            cursorParticles.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 600);
+        }
+        
+        // Hover effect on interactive elements
+        const hoverables = document.querySelectorAll('.hoverable, a, button, input, textarea');
+        hoverables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorTrail.classList.add('hover');
+                cursorMain.style.transform = 'scale(1.5)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorTrail.classList.remove('hover');
+                cursorMain.style.transform = 'scale(1)';
+            });
+        });
+        
+        // Click effect
+        document.addEventListener('mousedown', () => {
+            cursorMain.style.transform = 'scale(0.5)';
+            cursorTrail.style.transform = 'scale(0.8)';
+            // Create burst of particles
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const angle = (i / 8) * Math.PI * 2;
+                    const distance = 20;
+                    createParticle(
+                        mouseX + Math.cos(angle) * distance,
+                        mouseY + Math.sin(angle) * distance
+                    );
+                }, i * 20);
+            }
+        });
+        
+        document.addEventListener('mouseup', () => {
+            cursorMain.style.transform = 'scale(1)';
+            cursorTrail.style.transform = 'scale(1)';
+        });
+        
+        // Scroll Animation
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 100;
+                if (isVisible) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Magnetic button effect
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+        
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.float').forEach((el, i) => {
+                const speed = 0.02 + (i * 0.01);
+                el.style.transform = `translateY(${Math.sin(scrolled * speed) * 10}px)`;
+            });
+        });
+    </script>
+
+</body></html>
